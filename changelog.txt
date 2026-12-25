@@ -1,2 +1,8 @@
-2026-09-27 LFG
+
+??                              :: 2026-09-27        :: LFG
+piousbox/pi-sandbox:0.0.0       ::
+piousbox/cursor-sandbox:0.1.0   ::
+
+piousbox/sandboxed_pi:0.1.0     :: xxxx-xx-xx :: with less, jq, tree, ~, ...
+piousbox/sandboxed_pi:0.1.0     :: xxxx-xx-xx :: with python proxy for :9223
 

@@ -1,4 +1,6 @@
+
 services:
+
   openhands:
     container_name: openhands
     image: ghcr.io/openhands/agent-canvas:1.24.0
@@ -11,3 +13,18 @@ services:
     tty: true
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  pi-viewer:
+    container_name: pi-viewer
+    image: piousbox/php83:0.1.0
+    volumes:
+      - cursor-config:/opt/cursor-config
+      - pi-agent-home:/opt/pi-agent-home
+
+
+volumes:
+  cursor-config:
+    external: true
+  pi-agent-home:
+    external: true
+

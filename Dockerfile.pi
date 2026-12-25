@@ -1,9 +1,31 @@
+
 FROM node:24-bookworm-slim
 
 RUN apt-get update \
-  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \
+  && apt-get install -y --no-install-recommends \
+    bash \
+    ca-certificates curl \
+    git \
+    jq \
+    less \
+    procps python3 \
+    ripgrep \
+    screen \
+    tree \
+    vim \
   && rm -rf /var/lib/apt/lists/*
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
+COPY ./root/_bash_aliases /root/.bash_aliases
+COPY ./root/_screenrc /root/.screenrc
+COPY ./root/bin/ /root/bin/
+
 WORKDIR /workspace
-ENTRYPOINT ["pi"]
+
+COPY ./root/bin/cdp-proxy.py /usr/local/bin/cdp-proxy.py
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
+
+CMD ["pi"]
+
